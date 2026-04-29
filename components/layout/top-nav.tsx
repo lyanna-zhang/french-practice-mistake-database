@@ -44,7 +44,7 @@ export function TopNav() {
       <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
         <div className="min-w-0">
           <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-text-secondary lg:hidden">
-            French Practice
+            Fautes
           </p>
           <p className="mt-0.5 text-sm font-semibold text-foreground">{meta.title}</p>
         </div>

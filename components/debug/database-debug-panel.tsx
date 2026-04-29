@@ -110,8 +110,7 @@ export function DatabaseDebugPanel() {
   return (
     <div className="space-y-8">
       <PageHeader
-        eyebrow="Debug"
-        title="Local database debug panel"
+        title="Debug"
         description="Developer-only page for verifying the singleton local-first database, recent sentence writes, mistake aggregation, and import/export/reset flows."
       />
 

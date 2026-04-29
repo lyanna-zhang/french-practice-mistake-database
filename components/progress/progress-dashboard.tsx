@@ -120,55 +120,64 @@ export function ProgressDashboard() {
     return <div className="text-sm text-danger">The progress data could not be loaded.</div>;
   }
 
+  const hasAnyData = dashboard.totalSentences > 0 || dashboard.totalMistakes > 0;
+
+  if (!hasAnyData) {
+    return (
+      <div className="space-y-6">
+        <PageHeader title="Progress" />
+        <EmptyState
+          icon={BarChart3}
+          title="No practice data yet"
+          description="Finish a practice run to start tracking sentence volume, review mastery, and recurring mistake patterns."
+        />
+      </div>
+    );
+  }
+
   return (
-    <div className="space-y-8">
-      <PageHeader
-        eyebrow="Progress"
-        title="See how your practice is adding up."
-        description="Track sentence volume, review mastery, and recurring mistake patterns in a compact report."
-      />
+    <div className="space-y-6 max-w-[960px]">
+      <PageHeader title="Progress" />
 
-      <div className="grid gap-5 xl:max-w-[960px] xl:grid-cols-[minmax(0,360px)_minmax(0,1fr)] xl:items-start">
-        <SectionCard className="space-y-4">
-          <div>
-            <p className="workspace-kicker">Overview</p>
-            <h2 className="mt-1 text-lg font-semibold text-foreground">Practice totals</h2>
-          </div>
+      <SectionCard className="space-y-4">
+        <div>
+          <p className="workspace-kicker">Overview</p>
+          <h2 className="mt-1 text-lg font-semibold text-foreground">Practice totals</h2>
+        </div>
 
-          <div className="border-t border-rule">
-            <OverviewMetric label="Total Sentences" value={dashboard.totalSentences} />
-            <OverviewMetric label="Total Mistakes" value={dashboard.totalMistakes} />
-          </div>
-        </SectionCard>
+        <div className="border-t border-rule">
+          <OverviewMetric label="Total Sentences" value={dashboard.totalSentences} />
+          <OverviewMetric label="Total Mistakes" value={dashboard.totalMistakes} />
+        </div>
+      </SectionCard>
 
-        <SectionCard className="space-y-5">
-          <div>
-            <p className="workspace-kicker">Review</p>
-            <h2 className="mt-1 text-lg font-semibold text-foreground">Mastery</h2>
-          </div>
+      <SectionCard className="space-y-5">
+        <div>
+          <p className="workspace-kicker">Review</p>
+          <h2 className="mt-1 text-lg font-semibold text-foreground">Mastery</h2>
+        </div>
 
-          {dashboard.totalReviewCards === 0 ? (
-            <EmptyState
-              icon={BarChart3}
-              title="No review cards yet"
-              description="Start practicing."
-            />
-          ) : (
-            <div className="space-y-4">
-              <div className="h-2.5 overflow-hidden rounded-full bg-surface-strong">
-                <div
-                  className="h-full rounded-full bg-accent transition-[width]"
-                  style={{ width: `${masteryPercent}%` }}
-                />
-              </div>
+        {dashboard.totalReviewCards === 0 ? (
+          <p className="text-sm text-text-secondary">
+            No review cards yet. Keep practicing to build your review deck.
+          </p>
+        ) : (
+          <div className="space-y-3">
+            <div className="h-2.5 overflow-hidden rounded-full bg-surface-strong">
+              <div
+                className="h-full rounded-full bg-accent transition-[width]"
+                style={{ width: `${masteryPercent}%` }}
+              />
+            </div>
+            <div className="flex items-baseline justify-between gap-3">
               <p className="text-base font-medium text-foreground">
                 {dashboard.masteredReviewCards} / {dashboard.totalReviewCards}
               </p>
               <p className="text-sm tabular-nums text-text-secondary">{masteryPercent}%</p>
             </div>
-          )}
-        </SectionCard>
-      </div>
+          </div>
+        )}
+      </SectionCard>
 
       <SectionCard className="space-y-5">
         <div>
@@ -176,28 +185,34 @@ export function ProgressDashboard() {
           <h2 className="mt-1 text-lg font-semibold text-foreground">Mistakes by category</h2>
         </div>
 
-        <div className="space-y-3">
-          {MISTAKE_CATEGORIES.map((category) => {
-            const value = dashboard.categoryCounts[category];
-            const width = maxCategoryCount > 0 ? Math.max((value / maxCategoryCount) * 100, value > 0 ? 6 : 0) : 0;
+        {dashboard.totalMistakes === 0 ? (
+          <p className="text-sm text-text-secondary">
+            Mistake patterns will appear here once you have saved corrections.
+          </p>
+        ) : (
+          <div className="space-y-3">
+            {MISTAKE_CATEGORIES.map((category) => {
+              const value = dashboard.categoryCounts[category];
+              const width = maxCategoryCount > 0 ? Math.max((value / maxCategoryCount) * 100, value > 0 ? 6 : 0) : 0;
 
-            return (
-              <div
-                key={category}
-                className="grid items-center gap-3 sm:grid-cols-[160px_minmax(0,1fr)_48px]"
-              >
-                <p className="text-sm text-foreground">{category}</p>
-                <div className="h-2 overflow-hidden rounded-full bg-surface-strong">
-                  <div
-                    className="h-full rounded-full bg-accent/80"
-                    style={{ width: `${width}%` }}
-                  />
+              return (
+                <div
+                  key={category}
+                  className="grid items-center gap-3 sm:grid-cols-[160px_minmax(0,1fr)_48px]"
+                >
+                  <p className="text-sm text-foreground">{category}</p>
+                  <div className="h-2 overflow-hidden rounded-full bg-surface-strong">
+                    <div
+                      className="h-full rounded-full bg-accent/80"
+                      style={{ width: `${width}%` }}
+                    />
+                  </div>
+                  <p className="text-right text-sm tabular-nums text-text-secondary">{value}</p>
                 </div>
-                <p className="text-right text-sm tabular-nums text-text-secondary">{value}</p>
-              </div>
-            );
-          })}
-        </div>
+              );
+            })}
+          </div>
+        )}
       </SectionCard>
     </div>
   );

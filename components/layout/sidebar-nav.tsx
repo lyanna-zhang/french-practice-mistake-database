@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import {
   BarChart3,
   BookOpenText,
+  Github,
   History as HistoryIcon,
   PenLine,
   RefreshCw,
@@ -27,12 +28,12 @@ export function SidebarNav() {
   return (
     <>
       <div className="border-b border-rule pb-5">
-        <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-text-secondary">
-          French Practice
-        </p>
-        <h1 className="mt-2 text-[1.05rem] font-semibold tracking-tight text-foreground">
-          Expression Studio
+        <h1 className="text-[1.25rem] font-semibold tracking-tight text-foreground">
+          Fautes
         </h1>
+        <p className="mt-1 text-[0.8rem] text-text-secondary leading-snug">
+          AI practice. Mistakes catalogued.
+        </p>
       </div>
 
       <nav className="mt-6 flex flex-1 flex-col gap-1">
@@ -59,7 +60,7 @@ export function SidebarNav() {
         })}
       </nav>
 
-      <div className="border-t border-rule pt-5">
+      <div className="border-t border-rule pt-5 space-y-1">
         <Link
           href="/settings"
           className="flex items-center gap-3 rounded-xl border border-transparent px-3 py-2.5 text-sm font-medium text-text-secondary transition hover:border-rule/70 hover:bg-surface hover:text-foreground"
@@ -67,6 +68,20 @@ export function SidebarNav() {
           <Settings2 className="h-4 w-4" />
           <span>Settings</span>
         </Link>
+
+        <div className="flex items-center gap-1.5 px-3 py-2">
+          <span className="text-[0.7rem] text-text-secondary">Built by Lyanna</span>
+          <span className="text-rule">·</span>
+          <a
+            href="https://github.com/lyanna-zhang"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-text-secondary transition hover:text-foreground"
+            aria-label="GitHub"
+          >
+            <Github className="h-3.5 w-3.5" />
+          </a>
+        </div>
       </div>
     </>
   );

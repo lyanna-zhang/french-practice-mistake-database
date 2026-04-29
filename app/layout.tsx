@@ -6,8 +6,8 @@ import { AppProviders } from "@/components/providers/app-providers";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "French Practice",
-  description: "Local-first French writing and speaking practice on your own machine.",
+  title: "Fautes",
+  description: "Practice with AI. Every mistake, finally catalogued.",
 };
 
 export default function RootLayout({

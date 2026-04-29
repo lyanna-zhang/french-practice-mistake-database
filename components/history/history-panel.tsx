@@ -69,44 +69,32 @@ export function HistoryPanel() {
 
   return (
     <div className="space-y-6">
-      <PageHeader
-        eyebrow="History"
-        title="Browse every saved practice run."
-        description="Review previous writing and speaking sessions, reopen the original response, and revisit sentence-level feedback."
-      />
+      <PageHeader title="History" />
 
-      <SectionCard className="space-y-4">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <p className="workspace-kicker">Filters</p>
-            <p className="mt-1 text-sm leading-6 text-text-secondary">
-              Limit the list to writing or speaking sessions.
-            </p>
-          </div>
-          <div className="inline-flex flex-wrap gap-2">
-            {filters.map((item) => {
-              const active = item.id === filter;
+      {sessions !== undefined && sessions.length > 0 ? (
+        <div className="inline-flex flex-wrap gap-2">
+          {filters.map((item) => {
+            const active = item.id === filter;
 
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => setFilter(item.id)}
-                  className={cn(
-                    "inline-flex min-h-10 items-center rounded-full border px-4 py-2 text-sm font-medium transition",
-                    active
-                      ? "border-rule bg-surface text-foreground shadow-[0_1px_2px_rgba(20,24,33,0.05)]"
-                      : "border-rule/80 bg-surface-subtle/55 text-text-secondary hover:border-rule hover:bg-surface hover:text-foreground",
-                  )}
-                  aria-pressed={active}
-                >
-                  {item.label}
-                </button>
-              );
-            })}
-          </div>
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => setFilter(item.id)}
+                className={cn(
+                  "inline-flex min-h-9 items-center rounded-full border px-4 py-1.5 text-sm font-medium transition",
+                  active
+                    ? "border-foreground bg-foreground text-surface"
+                    : "border-rule bg-surface text-text-secondary hover:border-foreground/40 hover:text-foreground",
+                )}
+                aria-pressed={active}
+              >
+                {item.label}
+              </button>
+            );
+          })}
         </div>
-      </SectionCard>
+      ) : null}
 
       {sessions === undefined ? (
         <SectionCard className="space-y-3">

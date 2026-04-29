@@ -19,8 +19,6 @@ export function WritingPanel({
   service = sessionService,
   initialText,
   taskPrompt,
-  title = "Draft in French",
-  description = "",
   submitLabel = "Check my answer",
   sourceLabel = "Latest feedback",
   emptyTitle = "Corrections will appear here",
@@ -31,8 +29,6 @@ export function WritingPanel({
   service?: SessionService;
   initialText?: string;
   taskPrompt?: PracticePrompt;
-  title?: string;
-  description?: string;
   submitLabel?: string;
   sourceLabel?: string;
   emptyTitle?: string;
@@ -186,16 +182,6 @@ export function WritingPanel({
   return (
     <div className="space-y-6">
       <SectionCard className="space-y-6">
-        <div>
-          <p className="workspace-kicker">Writing</p>
-          <h2 className="mt-1 text-[1.35rem] font-semibold text-foreground">{title}</h2>
-          {description ? (
-            <p className="mt-2 max-w-3xl text-[15px] leading-7 text-text-secondary">
-              {description}
-            </p>
-          ) : null}
-        </div>
-
         <form className="space-y-4" onSubmit={handleSubmit}>
           <label className="block rounded-2xl border border-rule bg-surface-subtle/55 p-4 sm:p-5">
             <div className="flex flex-wrap items-center justify-between gap-3">

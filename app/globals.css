@@ -7,7 +7,7 @@
   --surface-strong: #ece7dd;
   --text-primary: #1f2430;
   --text-secondary: #606977;
-  --rule: rgba(58, 64, 74, 0.16);
+  --rule: rgba(58, 64, 74, 0.22);
   --accent: #3558a8;
   --accent-soft: rgba(53, 88, 168, 0.12);
   --success: #21664a;
@@ -16,8 +16,8 @@
   --warning-soft: rgba(138, 98, 38, 0.12);
   --danger: #9a4739;
   --danger-soft: rgba(154, 71, 57, 0.12);
-  --shadow-soft: 0 1px 2px rgba(20, 24, 33, 0.05);
-  --shadow-raised: 0 10px 24px rgba(20, 24, 33, 0.05);
+  --shadow-soft: 0 1px 3px rgba(20, 24, 33, 0.08);
+  --shadow-raised: 0 10px 24px rgba(20, 24, 33, 0.08);
   --background: var(--canvas);
   --foreground: var(--text-primary);
   --panel: var(--surface);

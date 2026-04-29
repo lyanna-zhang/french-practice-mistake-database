@@ -90,60 +90,14 @@ export function PracticeWorkspace({
 
   return (
     <div className="space-y-6">
-      <PageHeader
-        eyebrow="Practice"
-        title="Practice speaking and writing in French."
-        description="Read the prompt, answer in writing or speech, and review the correction before moving to the next round."
-      />
+      <PageHeader title="Practice" />
 
       <div className="space-y-5">
         <div className="max-w-[960px] space-y-4">
-          <section className="workspace-surface max-w-[760px] px-3 py-3 sm:px-4">
-            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-              <div className="sm:max-w-[180px]">
-                <p className="workspace-kicker">Response mode</p>
-                <p className="mt-1 text-sm leading-6 text-text-secondary">
-                  Choose how you want to answer.
-                </p>
-              </div>
-
-              <div className="inline-flex w-full flex-col rounded-xl border border-rule bg-surface-subtle p-1 sm:w-auto sm:min-w-[360px] sm:flex-row">
-                {tabs.map((tab) => {
-                  const Icon = tab.icon;
-                  const active = tab.id === effectiveMode;
-
-                  return (
-                    <button
-                      key={tab.id}
-                      type="button"
-                      onClick={() => handleTabChange(tab.id)}
-                      disabled={isCurrentRoundLocked && tab.id !== effectiveMode}
-                      aria-pressed={active}
-                      className={cn(
-                        "flex min-h-12 flex-1 items-center justify-center gap-2 rounded-[10px] px-5 py-3 text-sm font-medium transition disabled:cursor-not-allowed disabled:opacity-70 sm:justify-start",
-                        active
-                          ? "bg-surface text-foreground shadow-[0_1px_2px_rgba(20,24,33,0.05)]"
-                          : "text-text-secondary hover:text-foreground",
-                      )}
-                    >
-                      <Icon
-                        className={cn(
-                          "h-4 w-4",
-                          active ? "text-accent" : "text-text-secondary",
-                        )}
-                      />
-                      <span>{tab.label}</span>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-          </section>
-
           <section className="workspace-surface max-w-[960px] px-4 py-4 sm:px-5">
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0 max-w-4xl">
-                <p className="workspace-kicker">Today&apos;s prompt</p>
+                <p className="workspace-kicker">Prompt</p>
                 <h2 className="mt-1 text-lg font-semibold text-foreground">
                   {effectivePrompt.title}
                 </h2>
@@ -153,8 +107,8 @@ export function PracticeWorkspace({
                 onClick={handlePromptRefresh}
                 disabled={isCurrentRoundLocked}
                 className="workspace-button-secondary inline-flex h-9 w-9 shrink-0 items-center justify-center p-0 disabled:cursor-not-allowed disabled:opacity-60"
-                aria-label="Regenerate today's prompt"
-                title="Regenerate today's prompt"
+                aria-label="Regenerate prompt"
+                title="Regenerate prompt"
               >
                 <RefreshCw className="h-4 w-4" />
               </button>
@@ -163,13 +117,42 @@ export function PracticeWorkspace({
               {effectivePrompt.prompt}
             </p>
           </section>
+
+          <div
+            role="tablist"
+            aria-label="Response mode"
+            className="inline-flex rounded-xl border border-rule bg-surface-subtle p-1"
+          >
+            {tabs.map((tab) => {
+              const Icon = tab.icon;
+              const active = tab.id === effectiveMode;
+
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  role="tab"
+                  onClick={() => handleTabChange(tab.id)}
+                  disabled={isCurrentRoundLocked && tab.id !== effectiveMode}
+                  aria-selected={active}
+                  className={cn(
+                    "inline-flex min-h-10 items-center justify-center gap-2 rounded-[8px] px-4 py-2 text-sm font-medium transition disabled:cursor-not-allowed disabled:opacity-70",
+                    active
+                      ? "bg-foreground text-surface shadow-[0_1px_2px_rgba(20,24,33,0.18)]"
+                      : "text-text-secondary hover:text-foreground",
+                  )}
+                >
+                  <Icon className="h-4 w-4" />
+                  <span>{tab.label}</span>
+                </button>
+              );
+            })}
+          </div>
         </div>
 
         {effectiveMode === "writing" ? (
           <WritingPanel
             autoFocus
-            title="Write in French"
-            description="Draft your answer, then review the edits."
             submitLabel="Check"
             sourceLabel="Feedback"
             emptyTitle="No correction yet"
@@ -180,8 +163,6 @@ export function PracticeWorkspace({
         ) : (
           <SpeakingPanel
             autoFocusStart
-            title="Speak in French"
-            description="Record your answer, then review the transcript and edits."
             sourceLabel="Feedback"
             emptyTitle="No transcript yet"
             emptyDescription="Record to see the transcript and edits."

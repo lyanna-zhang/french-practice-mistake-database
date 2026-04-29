@@ -136,11 +136,7 @@ export function SettingsPanel() {
 
   return (
     <div className="space-y-6">
-      <PageHeader
-        eyebrow="Settings"
-        title="Settings"
-        description="Transcription and local data."
-      />
+      <PageHeader title="Settings" />
 
       <div className="grid gap-6 xl:grid-cols-[1.1fr_0.9fr]">
         <SectionCard className="space-y-5">

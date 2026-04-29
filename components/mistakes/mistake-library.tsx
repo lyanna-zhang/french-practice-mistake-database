@@ -182,62 +182,60 @@ export function MistakeLibrary() {
 
   return (
     <div className="space-y-8">
-      <PageHeader
-        eyebrow="Mistakes"
-        title="Browse your mistake library."
-        description="Scan recurring expressions, filter by category, and read the corrected sentence in a compact reference view."
-      />
+      <PageHeader title="Mistake library" />
 
-      <SectionCard className="space-y-4">
-        <div className="grid gap-4 md:grid-cols-[minmax(0,1.6fr)_minmax(220px,0.9fr)_minmax(220px,0.9fr)]">
-          <label className="block">
-            <span className="mb-2 block text-sm font-medium text-foreground">Search</span>
-            <div className="relative">
-              <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-text-secondary" />
-              <input
-                type="search"
-                value={search}
-                onChange={(event) => setSearch(event.target.value)}
-                placeholder="Search wrong, correct, or sentence"
-                className="workspace-field py-2.5 pl-10 pr-4 text-sm outline-none transition"
-              />
-            </div>
-          </label>
+      {mistakes.length > 0 ? (
+        <SectionCard className="space-y-4">
+          <div className="grid gap-4 md:grid-cols-[minmax(0,1.6fr)_minmax(220px,0.9fr)_minmax(220px,0.9fr)]">
+            <label className="block">
+              <span className="mb-2 block text-sm font-medium text-foreground">Search</span>
+              <div className="relative">
+                <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-text-secondary" />
+                <input
+                  type="search"
+                  value={search}
+                  onChange={(event) => setSearch(event.target.value)}
+                  placeholder="Search wrong, correct, or sentence"
+                  className="workspace-field py-2.5 pl-10 pr-4 text-sm outline-none transition"
+                />
+              </div>
+            </label>
 
-          <label className="block">
-            <span className="mb-2 block text-sm font-medium text-foreground">Category</span>
-            <select
-              value={selectedCategory}
-              onChange={(event) =>
-                setSelectedCategory(event.target.value as ReviewCategoryFilter)
-              }
-              className="workspace-field px-4 py-2.5 text-sm outline-none transition"
-            >
-              <option value="All">All categories</option>
-              {MISTAKE_CATEGORIES.map((category) => (
-                <option key={category} value={category}>
-                  {category}
-                </option>
-              ))}
-            </select>
-          </label>
+            <label className="block">
+              <span className="mb-2 block text-sm font-medium text-foreground">Category</span>
+              <select
+                value={selectedCategory}
+                onChange={(event) =>
+                  setSelectedCategory(event.target.value as ReviewCategoryFilter)
+                }
+                className="workspace-field px-4 py-2.5 text-sm outline-none transition"
+              >
+                <option value="All">All categories</option>
+                {MISTAKE_CATEGORIES.map((category) => (
+                  <option key={category} value={category}>
+                    {category}
+                  </option>
+                ))}
+              </select>
+            </label>
 
-          <label className="block">
-            <span className="mb-2 block text-sm font-medium text-foreground">Sort</span>
-            <select
-              value={sort}
-              onChange={(event) => setSort(event.target.value as MistakeSortOption)}
-              className="workspace-field px-4 py-2.5 text-sm outline-none transition"
-            >
-              {SORT_OPTIONS.map((option) => (
-                <option key={option.value} value={option.value}>
-                  {option.label}
-                </option>
-              ))}
-            </select>
-          </label>
-        </div>
-      </SectionCard>
+            <label className="block">
+              <span className="mb-2 block text-sm font-medium text-foreground">Sort</span>
+              <select
+                value={sort}
+                onChange={(event) => setSort(event.target.value as MistakeSortOption)}
+                className="workspace-field px-4 py-2.5 text-sm outline-none transition"
+              >
+                {SORT_OPTIONS.map((option) => (
+                  <option key={option.value} value={option.value}>
+                    {option.label}
+                  </option>
+                ))}
+              </select>
+            </label>
+          </div>
+        </SectionCard>
+      ) : null}
 
       {mistakes.length === 0 ? (
         <EmptyState

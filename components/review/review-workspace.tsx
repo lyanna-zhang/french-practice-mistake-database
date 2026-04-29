@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { CheckCircle2, RotateCcw, XCircle } from "lucide-react";
+import { CheckCircle2, Inbox, XCircle } from "lucide-react";
 
 import { EmptyState } from "@/components/shared/empty-state";
 import { PageHeader } from "@/components/shared/page-header";
@@ -201,11 +201,14 @@ export function ReviewWorkspace() {
 
   if (totalMistakes === 0) {
     return (
-      <EmptyState
-        icon={RotateCcw}
-        title="No mistakes saved yet"
-        description="Finish a practice run first. Real mistakes from your local database will appear here for review."
-      />
+      <div className="space-y-6">
+        <PageHeader title="Review" />
+        <EmptyState
+          icon={Inbox}
+          title="No mistakes saved yet"
+          description="Finish a practice run first. Real mistakes from your local database will appear here for review."
+        />
+      </div>
     );
   }
 
@@ -213,9 +216,8 @@ export function ReviewWorkspace() {
     return (
       <div className="space-y-8">
         <PageHeader
-          eyebrow="Review"
-          title="You have reviewed all available cards."
-          description="Go practice to generate new mistakes, then come back here for the next review round."
+          title="All caught up"
+          description="You have reviewed every active card. Practice more to generate new mistakes, then come back for the next round."
         />
 
         <SectionCard className="space-y-4">
@@ -240,9 +242,8 @@ export function ReviewWorkspace() {
     return (
       <div className="space-y-8">
         <PageHeader
-          eyebrow="Review"
-          title="You have mastered all mistakes in this category."
-          description="Switch back to All or choose another category to continue reviewing."
+          title="Category mastered"
+          description="Switch back to All or pick another category to continue reviewing."
         />
 
         <SectionCard className="space-y-4">
@@ -273,11 +274,7 @@ export function ReviewWorkspace() {
 
   return (
     <div className="space-y-6">
-      <PageHeader
-        eyebrow="Review"
-        title="Review one mistake at a time."
-        description="Read the sentence, reveal the correction, self-check, and move through the active deck without extra visual noise."
-      />
+      <PageHeader title="Review" />
 
       <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_280px]">
         <SectionCard className="space-y-5">

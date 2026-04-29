@@ -19,8 +19,6 @@ import type { PracticePrompt } from "@/types/practice";
 
 export function SpeakingPanel({
   taskPrompt,
-  title = "Record and review",
-  description = "",
   transcriptTitle = "Transcribed text",
   sourceLabel = "Latest feedback",
   emptyTitle = "Transcript preview waits here",
@@ -30,8 +28,6 @@ export function SpeakingPanel({
   onStartNewPractice,
 }: {
   taskPrompt?: PracticePrompt;
-  title?: string;
-  description?: string;
   transcriptTitle?: string;
   sourceLabel?: string;
   emptyTitle?: string;
@@ -241,16 +237,6 @@ export function SpeakingPanel({
     <div className="space-y-6">
       <SectionCard className="space-y-6">
         <div className="space-y-5">
-          <div>
-            <p className="workspace-kicker">Speaking</p>
-            <h2 className="mt-1 text-[1.35rem] font-semibold text-foreground">{title}</h2>
-            {description ? (
-              <p className="mt-2 max-w-3xl text-[15px] leading-7 text-text-secondary">
-                {description}
-              </p>
-            ) : null}
-          </div>
-
           <div className="rounded-2xl border border-rule bg-surface-subtle/55 p-4 sm:p-5">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
